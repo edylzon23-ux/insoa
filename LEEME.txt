@@ -1,0 +1,58 @@
+REGISTRO DE ESTUDIANTES — INSTITUCIÓN EDUCATIVA
+================================================
+
+Esta carpeta contiene dos partes:
+
+1) server  — Servidor API y base de datos (debe estar encendido en UN equipo de la institución, con Internet o red local según su caso).
+
+2) desktop — Aplicación de escritorio para Windows (Electron). Cada usuario instala o copia el ejecutable generado (carpeta release tras compilar) o ejecuta en modo desarrollo.
+
+CUENTAS INCLUIDAS (cámbielas en producción)
+--------------------------------------------
+Administrador (puede eliminar estudiantes y cambiar el número de registro):
+  Usuario: admin1
+  Contraseña: Indosa23
+
+Personal (puede registrar, importar, exportar y editar datos; no puede eliminar ni cambiar el número de registro):
+  usuario1 / usuario2 / usuario3
+  Contraseña: control*123
+
+PUESTA EN MARCHA DEL SERVIDOR (Windows)
+---------------------------------------
+1. Instale Node.js LTS desde https://nodejs.org/
+2. Entre en la carpeta "server".
+3. Ejecute iniciar-servidor.bat (la primera vez instalará dependencias y creará la base en server/prisma/dev.db).
+4. Anote la IP de este equipo en la red (cmd: ipconfig). El servicio escucha en el puerto 4000.
+
+En el firewall de Windows, permita conexiones entrantes TCP al puerto 4000 para que otros equipos lleguen a http://IP:4000
+
+PUESTA EN MARCHA DE LA APLICACIÓN DE ESCRITORIO
+------------------------------------------------
+Opción A — Desarrollo (requiere Node.js):
+  En la carpeta "desktop":
+    npm install
+    npm run dev
+  (Arranca Vite y Electron; el servidor debe estar en marcha en otro terminal.)
+
+Opción B — Ejecutable portable para repartir en WinRAR:
+  En la carpeta "desktop":
+    npm install
+    npm run build
+  O ejecute desktop/compilar-ejecutable.bat
+  El archivo portable queda en desktop/release/ (nombre similar a RegistroEstudiantes 1.0.0.exe).
+
+Para empaquetar todo en WinRAR: comprima la carpeta completa "registro-educativo" (puede excluir node_modules en cada parte y ejecutar npm install en destino, o incluir node_modules para que funcione sin instalar en el servidor).
+
+En la primera pantalla de la app, configure "URL del servidor API" con http://IP-DEL-SERVIDOR:4000 y guarde. Sin servidor encendido y accesible por red, la app no podrá guardar datos.
+
+EXCEL
+-----
+- Descargar Excel: exporta todos los estudiantes con formato listo para editar en Excel.
+- Importar desde Excel: la primera fila debe tener encabezados reconocibles (Nombre es obligatorio en cada fila). Se admiten nombres flexibles (Carnet, Cédula, Mes que pagó, etc.).
+- Exportar copiando estilos: elija el mismo archivo Excel que usa como plantilla (con colores y bordes); se generará un nuevo libro con los mismos estilos de cabecera y fila modelo aplicados a los datos actuales.
+
+SEGURIDAD
+---------
+Cambie JWT_SECRET y las contraseñas en entornos reales. No publique el archivo server/.env en Internet.
+
+Soporte: el modelo de datos está en server/prisma/schema.prisma.

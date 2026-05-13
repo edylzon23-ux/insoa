@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  passwordHash String
+  role         Role      @default(STAFF)
+  createdAt    DateTime  @default(now())
+  students     Student[]
+}
+
+model Student {
+  id          Int       @id @default(autoincrement())
+  numero      Int       @unique
+  nombre      String
+  carnet      String    @default("")
+  celular     String    @default("")
+  carrera     String    @default("")
+  fecha       DateTime?
+  pago        String    @default("")
+  mesQuePago  String    @default("")
+  mesQueDebe  String    @default("")
+  observacion String    @default("")
+  beca        String    @default("")
+  createdById Int?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  createdBy   User?     @relation(fields: [createdById], references: [id])
+}
